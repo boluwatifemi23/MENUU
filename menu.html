@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blast Off Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;900&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9972A;
+    --gold-light: #E8BE5A;
+    --gold-pale: #F5E6B8;
+    --cream: #FAF5E9;
+    --dark: #1A1209;
+    --brown: #3D2808;
+    --brown-mid: #6B4A1A;
+    --red-accent: #8B1A1A;
+    --text: #2C1A06;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding: 48px 32px 36px;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,151,42,0.18) 0%, transparent 70%);
+  }
+
+  .header-border {
+    border: 1px solid var(--gold);
+    padding: 32px 28px;
+    position: relative;
+  }
+  .header-border::before, .header-border::after {
+    content: '✦';
+    color: var(--gold);
+    position: absolute;
+    font-size: 18px;
+  }
+  .header-border::before { top: -12px; left: 50%; transform: translateX(-50%); background: var(--dark); padding: 0 10px; }
+  .header-border::after { bottom: -12px; left: 50%; transform: translateX(-50%); background: var(--dark); padding: 0 10px; }
+
+  .greeting {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .brand {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-shadow: 0 0 40px rgba(201,151,42,0.4);
+    line-height: 1;
+  }
+
+  .brand-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(12px, 2.5vw, 18px);
+    color: var(--gold-light);
+    letter-spacing: 0.35em;
+    margin-top: 8px;
+    font-weight: 400;
+  }
+
+  .ornament {
+    color: var(--gold);
+    font-size: 22px;
+    margin: 16px 0;
+    letter-spacing: 8px;
+  }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(245,230,184,0.75);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── EDIT NOTICE ── */
+  .edit-notice {
+    background: linear-gradient(135deg, #fffbf0, #fef5d4);
+    border: 1px solid var(--gold);
+    border-left: 4px solid var(--gold);
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--brown-mid);
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-top: 0;
+    background: #fff;
+    border-left: 3px solid var(--gold);
+  }
+
+  .section-header {
+    background: var(--dark);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .section-header:hover { background: var(--brown); }
+
+  .section-icon { font-size: 18px; }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.2em;
+    flex: 1;
+  }
+
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(232,190,90,0.6);
+    font-size: 12px;
+    margin-left: auto;
+  }
+
+  .section-toggle {
+    color: var(--gold);
+    font-size: 16px;
+    transition: transform 0.3s;
+  }
+
+  .section-body {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201,151,42,0.15);
+  }
+
+  /* ── MENU ITEM ── */
+  .item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 24px;
+    border-bottom: 1px dashed rgba(201,151,42,0.12);
+    transition: background 0.15s;
+  }
+
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: rgba(201,151,42,0.05); }
+
+  .item-name {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 400;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  .item-note {
+    font-style: italic;
+    color: var(--brown-mid);
+    font-size: 13px;
+    display: block;
+  }
+
+  .item-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(201,151,42,0.3);
+    margin: 0 8px;
+    min-width: 20px;
+    align-self: center;
+    height: 1px;
+  }
+
+  .item-price {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--red-accent);
+    white-space: nowrap;
+    min-width: 48px;
+    text-align: right;
+    outline: none;
+    border: none;
+    background: transparent;
+    cursor: text;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .item-price:focus {
+    background: rgba(139,26,26,0.08);
+    color: var(--red-accent);
+    border-bottom: 1.5px solid var(--red-accent);
+  }
+
+  .item-name[contenteditable="true"]:focus,
+  .item-price[contenteditable="true"]:focus {
+    outline: none;
+  }
+
+  /* editable glow */
+  [contenteditable]:hover { cursor: text; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--dark);
+    padding: 28px 32px;
+    text-align: center;
+    margin-top: 0;
+  }
+
+  .footer-ornament { color: var(--gold); font-size: 18px; letter-spacing: 12px; }
+
+  .footer-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(245,230,184,0.7);
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  /* ── PRINT BUTTON ── */
+  .toolbar {
+    background: var(--brown);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-info {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    color: rgba(232,190,90,0.8);
+    font-style: italic;
+  }
+
+  .btn {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 8px 18px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold-light);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn:hover { background: var(--gold); color: var(--dark); }
+
+  @media print {
+    .toolbar, .edit-notice { display: none; }
+    .section-body { display: block !important; }
+    body { background: white; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 32px 16px 28px; }
+    .header-border { padding: 20px 14px; }
+    .item { padding: 8px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-border">
+      <p class="greeting">Dear Esteemed Customer,<br>We warmly welcome you to our new menu.<br>Same great quality — we hope to treat you to a wonderful meal soon.</p>
+      <div class="ornament">── ✦ ──</div>
+      <div class="brand">BLAST OFF</div>
+      <div class="brand-sub">CORNERSTONE CATERING SERVICES</div>
+      <div class="ornament">── ✦ ──</div>
+      <p class="tagline">God is our cornerstone</p>
+      <p  class="tagline" >Authentic Nigerian Cuisine</p>
+    </div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <span class="toolbar-info">✎ Click any price or name to edit it directly</span>
+    <div style="display:flex;gap:8px;">
+      <button class="btn" onclick="window.print()">🖨 Print Menu</button>
+      <button class="btn" onclick="resetEdits()">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="edit-notice">All prices and item names are editable — click to change, edits are saved automatically in your browser.</div>
+
+  
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-icon">🥟</span>
+      <span class="section-title">Small Chops</span>
+      <span class="section-sub">minimum 24 pcs each</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="item"><span class="item-name" contenteditable="true">Samosa / Spring Rolls</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$2.50</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Scotch Eggs</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$3.00</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Sausage Roll</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$3.00</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Egg Rolls</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$3.00</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Nigerian Bons</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$2.00</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Fish Roll</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$3.00</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Meat Pie</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$3.00</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Agidi Jollof in Leaf with Fried Beef <span class="item-note">min 15 pcs / $4 · min 12 pcs / $5</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$4.00</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Puff-Puff <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$50</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Akara <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$60</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Moinmoin Elewe with Egg or Fish <span class="item-note">min 15 pcs / $4 · min 12 pcs / $5</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$4.00</span></div>
+    </div>
+  </div>
+
+  <!-- SOUPS -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-icon">🍲</span>
+      <span class="section-title">Soups &amp; Stews</span>
+      <span class="section-sub">½ pan · dryfish &amp; assorted cow meat</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="item"><span class="item-name" contenteditable="true">Ogbono Soup</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$110</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Fresh Vegetable Edikaikong</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$110</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Fresh Oha Soup</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$150</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Ofe Nsala — White Soup <span class="item-note">assorted or catfish</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$110</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Fisherman Soup <span class="item-note">seafood or assorted</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$120</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Afang Soup</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$129</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Eforiro</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$108</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Okra Soup</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$108</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Okra Soup with Assorted &amp; Shrimps</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$120</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Melon Soup — Ofe Egusi</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$108</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Bitterleaf Soup</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$108</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Goat Pepper Soup</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$120</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Assorted Pepper Soup</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$98</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Tilapia Pepper Soup</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$80</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Assorted Pepper Soup <span class="item-note">1 Full Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$270</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Tilapia Pepper Soup <span class="item-note">1 Full Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$240</span></div>
+    </div>
+  </div>
+
+  <!-- STEW -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-icon">🫕</span>
+      <span class="section-title">Stew</span>
+      <span class="section-sub">½ pan</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="item"><span class="item-name" contenteditable="true">Buka Stew — Assorted</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$108</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Red Stew with Goat</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$129</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Ofada with Assorted &amp; Ejakika</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$110</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Ayamase with Assorted &amp; Ejakika</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$110</span></div>
+    </div>
+  </div>
+
+  <!-- SPECIAL DELICACY -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-icon">⭐</span>
+      <span class="section-title">Special Delicacies</span>
+      <span class="section-sub">½ pan sizes</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="item"><span class="item-name" contenteditable="true">Abacha &amp; Fried Fish</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$120</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Abacha, Fried Fish, Ugba or Nkwobi</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$150</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Cowleg Nkwobi <span class="item-note">boneless</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$150</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Isiewu <span class="item-note">boneless</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$180</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Ukwa</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$150</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Achicha with Ugba &amp; Fiofio</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$150</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Ekpang Nkukwo</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$130</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Pepper Ponmo</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$160</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Ugba with Stockfish</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$200</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Ayamase / Ofada &amp; White Rice <span class="item-note">1 Full Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$280</span></div>
+    </div>
+  </div>
+
+  <!-- SALADS -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-icon">🥗</span>
+      <span class="section-title">Salads</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="item"><span class="item-name" contenteditable="true">Nigerian Style Salad — Corned Beef &amp; Eggs <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$70</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Nigerian Style Salad <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$150</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Green Garden Salad <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$40</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Green Garden Salad <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$80</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Home-made Coleslaw <span class="item-note">Small Foil Pan · hand cut</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$60</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Home-made Coleslaw <span class="item-note">Big Foil Pan · hand cut</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$120</span></div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-icon">🍗</span>
+      <span class="section-title">Proteins</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="item"><span class="item-name" contenteditable="true">Pepper Chicken <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$90</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Pepper Chicken <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$200</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Stewed Combo — Chicken, Fish &amp; Beef <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$140</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Stewed Combo — Chicken, Fish &amp; Beef <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$280</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Stewed Chicken Fowl <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$120</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Stewed Chicken Fowl <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$250</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Goat Asun <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$170</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Goat Asun <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$350</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Deboned Cowleg Asun <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$130</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Deboned Cowleg Asun <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$280</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Assorted — Beef, Shaki, Cow Feet <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$150</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Assorted — Beef, Shaki, Cow Feet <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$300</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Fried Beef <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$145</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Fried Beef <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$300</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Goat Meat <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$170</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Turkey <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$100</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Turkey <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$220</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Gizzards <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$80</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Gizzards <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$180</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Snails</span><span class="item-dots"></span><span class="item-price" contenteditable="true">$300</span></div>
+    </div>
+  </div>
+
+  <!-- SEAFOOD -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-icon">🐟</span>
+      <span class="section-title">Seafood</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Fried Tilapia <span class="item-note">1 Full Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$280</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Peppered Fried Tilapia <span class="item-note">½ Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$130</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Fresh Tilapia — Eja Tutu <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$250</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Stewed Croaker Fish <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$135</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Stewed Croaker Fish <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$280</span></div>
+    </div>
+  </div>
+
+  <!-- MAIN DISH -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-icon">🍚</span>
+      <span class="section-title">Main Dish</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="item"><span class="item-name" contenteditable="true">Smoky Jollof Rice <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$50</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Smoky Jollof Rice <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$120</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Smoky Jollof Rice <span class="item-note">Cooler</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$238</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Vegetable Fried Rice — hand cut <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$65</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Vegetable Fried Rice — hand cut <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$130</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Shrimp &amp; Mixed Grill Fried Rice <span class="item-note">Small Foil Pan · fresh hand-cut veg</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$90</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Shrimp &amp; Mixed Grill Fried Rice <span class="item-note">Big Foil Pan · fresh hand-cut veg</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$250</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Poundo Yam Fufu <span class="item-note">per wrap · minimum 24 pcs</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$3.50</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Yam Porridge — Asaro with Fish <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$90</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Yam Porridge — Asaro <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$200</span></div>
+    </div>
+  </div>
+
+  <!-- ACCOMPANIMENTS -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-icon">🍌</span>
+      <span class="section-title">Accompaniments</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="item"><span class="item-name" contenteditable="true">Plantain Gizzard <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$230</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Plantain Gizzard <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$100</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Golden Fried Plantain — Dodo <span class="item-note">Small Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$70</span></div>
+      <div class="item"><span class="item-name" contenteditable="true">Golden Fried Plantain — Dodo <span class="item-note">Big Foil Pan</span></span><span class="item-dots"></span><span class="item-price" contenteditable="true">$150</span></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-ornament">✦ ✦ ✦</div>
+    <p class="footer-text">Thank you for choosing Blast Off Catering &amp; Cuisine.<br>We look forward to delighting you.</p>
+  </div>
+
+</div>
+
+<script>
+  // Toggle sections
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('.section-toggle');
+    const open = body.style.display !== 'none';
+    body.style.display = open ? 'none' : 'block';
+    arrow.style.transform = open ? 'rotate(-90deg)' : 'rotate(0)';
+  }
+
+  // Save edits to localStorage on blur
+  document.querySelectorAll('[contenteditable]').forEach((el, i) => {
+    const key = 'blastoff_' + i;
+    const saved = localStorage.getItem(key);
+    if (saved) el.innerHTML = saved;
+    el.addEventListener('blur', () => localStorage.setItem(key, el.innerHTML));
+  });
+
+  function resetEdits() {
+    if (!confirm('Reset all edits to original prices?')) return;
+    Object.keys(localStorage).filter(k => k.startsWith('blastoff_')).forEach(k => localStorage.removeItem(k));
+    location.reload();
+  }
+</script>
+</body>
+</html>
